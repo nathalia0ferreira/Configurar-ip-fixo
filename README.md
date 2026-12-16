@@ -26,9 +26,13 @@ Antes de aplicar, exibe um **resumo** com todas as opções:
 
 ## Recursos
 
-- Verifica se está sendo executado **como administrador** e explica como fazer, se não estiver.
-- **Valida** cada endereço IP digitado antes de seguir.
-- Calcula a máscara a partir da configuração atual do adaptador.
+- Verifica se está sendo executado **como administrador** e explica como fazer,
+  se não estiver (nesse caso encerra com código de saída `1`).
+- **Valida** a escolha da conexão: aceita só números da lista, ignora espaços e
+  mostra o que foi digitado quando a opção é inválida.
+- **Valida** cada endereço IP digitado e explica o formato esperado
+  (quatro grupos de números separados por ponto, ex.: `192.168.0.10`).
+- Calcula a máscara a partir da configuração atual do adaptador (de `/8` a `/32`).
 - Aplica tudo com `netsh` e, **se qualquer etapa falhar, devolve a conexão para
   DHCP**, evitando deixar o computador sem rede.
 - Confere no final se o IP realmente ficou na placa e mostra a mensagem do
